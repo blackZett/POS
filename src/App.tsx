@@ -4,6 +4,7 @@ import Kasir from './Kasir';
 import Produk from './Produk';
 import Riwayat from './Riwayat';
 import Belanja from './Belanja'; // <--- Tambah ini
+import Pengaturan from './Pengaturan';
 import BottomNav from './BottomNav';
 
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
           <Route path="/belanja" element={<Belanja />} /> {/* <--- Tambah ini */}
           <Route path="/produk" element={<Produk />} />
           <Route path="/riwayat" element={<Riwayat />} />
+          <Route path="/pengaturan" element={<Pengaturan />} />
         </Routes>
       </main>
       <BottomNav />
