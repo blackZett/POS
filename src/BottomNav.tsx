@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom';
+import './BottomNav.css';
 import { ShoppingBag, Package, History, ShoppingBasket } from 'lucide-react';
 
 const items = [

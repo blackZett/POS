@@ -1,4 +1,5 @@
 import { Routes, Route } from 'react-router-dom';
+import './App.css';
 import Kasir from './Kasir';
 import Produk from './Produk';
 import Riwayat from './Riwayat';

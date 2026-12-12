@@ -1,6 +1,7 @@
 
 import { useState, type CSSProperties } from 'react';
 import { Delete, Check, RotateCcw } from 'lucide-react';
+import './NumpadInput.css';
 
 interface Props {
   value: string | number;
@@ -54,7 +55,7 @@ export default function NumpadInput({
         readOnly
         autoComplete="off"
         aria-label={ariaLabel}
-        className={className}
+        className={`${className} numpad-input`}
         style={{
           ...style,
           cursor: disabled ? 'not-allowed' : 'pointer'

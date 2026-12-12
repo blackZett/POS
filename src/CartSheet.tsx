@@ -9,6 +9,8 @@ import {
   Plus,
   Trash2
 } from 'lucide-react';
+import './Modal.css';
+import './CartSheet.css';
 
 export default function CartSheet({
   open,

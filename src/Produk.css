@@ -1,0 +1,37 @@
+.list-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icon-btn {
+  padding: 0.375rem;
+  border-radius: 0.5rem;
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.icon-btn:active { background: #e5e7eb; }
+.icon-btn.edit:active { background: #fef08a; color: #854d0e; }
+.icon-btn.delete:active { background: #fecaca; color: #b91c1c; }
+
+.fab {
+  position: fixed;
+  z-index: 20;
+  right: 1rem;
+  bottom: calc(5rem + env(safe-area-inset-bottom));
+  display: flex;
+  width: 3.5rem;
+  height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: #16a34a;
+  color: #fff;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.fab:active {
+  transform: scale(0.95);
+  background: #15803d;
+}

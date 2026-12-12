@@ -5,6 +5,7 @@ import { fmtRp } from './format';
 import { Plus, Edit3 } from 'lucide-react';
 import { Product } from './types';
 import ProductForm from './ProductForm';
+import './Produk.css';
 
 export default function Produk() {
   const products = useLiveQuery(() => db.products.toArray(), []);

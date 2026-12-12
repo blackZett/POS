@@ -4,6 +4,8 @@ import { db } from './db';
 import { Product, Category, ProductVariant } from './types';
 import { X, Plus, Trash2 } from 'lucide-react';
 import NumpadInput from './NumpadInput';
+import './Modal.css';
+import './ProductForm.css';
 
 interface Props {
   open: boolean;
@@ -244,7 +246,7 @@ export default function ProductForm({
           {variants.map((v, i) => (
             <div
               key={i}
-              className="form-row"
+              className="form-row product-form-variant-row"
               style={{
                 marginBottom: '0.5rem',
                 alignItems: 'center'
