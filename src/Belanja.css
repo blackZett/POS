@@ -1,0 +1,24 @@
+/* src/Belanja.css */
+.belanja-container { padding: 0.75rem; padding-bottom: 6rem; }
+.belanja-card { background: white; border-radius: 0.75rem; padding: 1rem; box-shadow: 0 1px 2px rgba(0,0,0,0.05); position: relative; margin-bottom: 1rem; }
+.suggestion-box { position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1px solid #e5e7eb; border-radius: 0.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); z-index: 10; margin-top: 0.25rem; overflow: hidden; }
+.suggestion-item { padding: 0.75rem; border-bottom: 1px solid #e5e7eb; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.suggestion-item:active { background: #f0fdf4; }
+.suggestion-name { font-weight: 600; font-size: 0.875rem; color: #1f2937; }
+.suggestion-price { font-size: 0.75rem; color: #6b7280; margin-top: 2px; }
+
+/* Keranjang Belanja */
+.restock-cart-list { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem; }
+.restock-item { display: flex; justify-content: space-between; align-items: center; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 0.5rem; padding: 0.75rem; }
+.restock-item-title { font-weight: 600; font-size: 0.875rem; }
+.restock-item-desc { font-size: 0.75rem; color: #6b7280; margin-top: 0.125rem; }
+.restock-total-bar { position: fixed; bottom: calc(4rem + env(safe-area-inset-bottom)); left: 0; right: 0; background: white; padding: 0.75rem; border-top: 1px solid #e5e7eb; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 20; }
+
+/* Tabel Varian */
+.variant-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.75rem; }
+.variant-table th { text-align: left; padding: 0.5rem 0.25rem; border-bottom: 1px solid #e5e7eb; color: #6b7280; font-weight: 500; }
+.variant-table td { padding: 0.5rem 0.25rem; border-bottom: 1px solid #e5e7eb; }
+.saran-input { width: 80px; padding: 0.25rem; border: 1px solid #d1d5db; border-radius: 0.25rem; font-size: 0.75rem; text-align: right; }
+.badge-persen { font-weight: bold; }
+.badge-persen.naik { color: #16a34a; }
+.badge-persen.turun { color: #ef4444; }
