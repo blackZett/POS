@@ -1,19 +1,19 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-export type ProductListLayout = 'name' | 2 | 4 | 10;
+export type CashierGridColumns = 1 | 2 | 3 | 4;
 
 interface DisplaySettingsState {
-  productListLayout: ProductListLayout;
-  setProductListLayout: (layout: ProductListLayout) => void;
+  cashierGridColumns: CashierGridColumns;
+  setCashierGridColumns: (columns: CashierGridColumns) => void;
 }
 
 export const useDisplaySettings = create<DisplaySettingsState>()(
   persist(
     set => ({
-      productListLayout: 2,
-      setProductListLayout: productListLayout => set({ productListLayout }),
+      cashierGridColumns: 4,
+      setCashierGridColumns: cashierGridColumns => set({ cashierGridColumns }),
     }),
-    { name: 'pos_display_settings' }
+    { name: 'pos_cashier_grid_settings' }
   )
 );

@@ -5,7 +5,6 @@ import { fmtRp } from './format';
 import { Plus, Edit3 } from 'lucide-react';
 import { Product } from './types';
 import ProductForm from './ProductForm';
-import { useDisplaySettings } from './displaySettings';
 import './Produk.css';
 
 export default function Produk() {
@@ -14,7 +13,6 @@ export default function Produk() {
 
   const [formOpen, setFormOpen] = useState(false);
   const [editProduct, setEditProduct] = useState<Product | null>(null);
-  const productListLayout = useDisplaySettings(state => state.productListLayout);
 
   const handleEdit = (p: Product) => {
     setEditProduct(p);
@@ -35,22 +33,21 @@ export default function Produk() {
         </div>
       </header>
 
-      <div className="scroll-area products-scroll">
-        <div className={`products-list products-list--${productListLayout}`}>
+      <div className="scroll-area" style={{ padding: '0.75rem' }}>
         {products?.map(p => {
           // Ambil harga dari varian terkecil untuk ditampilkan di list
           const lowestVariant = [...p.variants].sort((a, b) => a.ratio - b.ratio)[0];
 
           return (
-            <div key={p.id} className={`list-item product-list-item product-list-item--${productListLayout}`}>
+            <div key={p.id} className="list-item">
               <div style={{ minWidth: 0, flex: 1 }}>
                 <p className="font-medium text-sm" style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {p.name}
                 </p>
-                <p className="text-xs text-gray-500 product-list-details">
+                <p className="text-xs text-gray-500">
                   {lowestVariant ? fmtRp(lowestVariant.price) : '-'} · Stok {p.stock} {p.baseUnit}
                 </p>
-                <p className="text-xs text-gray-500 product-list-variants" style={{ fontSize: '0.65rem', marginTop: '2px' }}>
+                <p className="text-xs text-gray-500" style={{ fontSize: '0.65rem', marginTop: '2px' }}>
                   {p.variants.length} Varian
                 </p>
               </div>
@@ -62,7 +59,6 @@ export default function Produk() {
             </div>
           );
         })}
-        </div>
       </div>
 
       <button className="fab" onClick={handleAdd}>
