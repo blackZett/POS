@@ -51,12 +51,56 @@
   color: #fff;
 }
 
+.cashier-grid-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
+}
+
+.cashier-grid-label {
+  margin-right: auto;
+  color: #6b7280;
+  font-size: 0.7rem;
+}
+
+.cashier-grid-option {
+  display: flex;
+  width: 2.25rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  color: #6b7280;
+}
+
+.cashier-grid-option span {
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.cashier-grid-option.active {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #15803d;
+}
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.375rem;
   padding: 0.5rem;
 }
+
+.product-grid--1 { grid-template-columns: minmax(0, 1fr); }
+.product-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.product-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.product-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 .cart-icon-wrapper {
   position: relative;

@@ -5,12 +5,25 @@ import { db } from './db';
 import { Product, ProductVariant } from './types';
 import { useCart } from './cart';
 import { fmtRp } from './format';
-import { Search, ShoppingCart } from 'lucide-react';
+import { Search, ShoppingCart, List, Grid2X2, Grid3X3, LayoutGrid } from 'lucide-react';
 import ProductCard from './ProductCard';
 import CartSheet from './CartSheet';
 import PaymentModal from './PaymentModal';
 import QuickAddModal from './QuickAddModal';
+import { useAppSettings } from './appSettings';
+import { CashierGridColumns, useDisplaySettings } from './displaySettings';
 import './Kasir.css';
+
+const gridOptions: {
+  columns: CashierGridColumns;
+  label: string;
+  icon: typeof List;
+}[] = [
+  { columns: 1, label: '1 kolom', icon: List },
+  { columns: 2, label: '2 kolom', icon: Grid2X2 },
+  { columns: 3, label: '3 kolom', icon: Grid3X3 },
+  { columns: 4, label: '4 kolom', icon: LayoutGrid },
+];
 
 export default function Kasir() {
   const products = useLiveQuery(
@@ -33,6 +46,9 @@ export default function Kasir() {
     useState<Product | null>(null);
 
   const cart = useCart();
+  const storeName = useAppSettings(state => state.storeName);
+  const gridColumns = useDisplaySettings(state => state.cashierGridColumns);
+  const setGridColumns = useDisplaySettings(state => state.setCashierGridColumns);
 
   const filtered = useMemo(() => {
     if (!products) return [];
@@ -117,7 +133,7 @@ export default function Kasir() {
       <header className="header">
         <div>
           <h1 className="header-title">
-            Toko Sembako
+            {storeName || 'Toko Sembako'}
           </h1>
 
           <p className="header-subtitle">
@@ -174,13 +190,30 @@ export default function Kasir() {
         ))}
       </div>
 
+      <div className="cashier-grid-controls" role="group" aria-label="Tampilan daftar produk">
+        <span className="cashier-grid-label">Tampilan</span>
+        {gridOptions.map(({ columns, label, icon: Icon }) => (
+          <button
+            key={columns}
+            type="button"
+            className={`cashier-grid-option${gridColumns === columns ? ' active' : ''}`}
+            aria-label={label}
+            aria-pressed={gridColumns === columns}
+            onClick={() => setGridColumns(columns)}
+          >
+            <Icon size={16} aria-hidden="true" />
+            <span>{columns}</span>
+          </button>
+        ))}
+      </div>
+
       <div className="scroll-area">
         {filtered.length === 0 ? (
           <div className="empty-state">
             Tidak ada produk
           </div>
         ) : (
-          <div className="product-grid">
+          <div className={`product-grid product-grid--${gridColumns}`}>
             {filtered.map(p => (
               <ProductCard
                 key={p.id}

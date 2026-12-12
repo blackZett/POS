@@ -5,11 +5,18 @@ import { useCart } from './cart';
 import { fmtRp } from './format';
 import { X, CheckCircle2 } from 'lucide-react';
 import { Transaction } from './types';
+import { PaymentMethod, useAppSettings } from './appSettings';
 import NumpadInput from './NumpadInput';
 import './Modal.css';
 import './PaymentModal.css';
 
-type Method = 'cash' | 'qris' | 'transfer';
+type Method = PaymentMethod;
+
+const paymentOptions: { value: Method; label: string }[] = [
+  { value: 'cash', label: 'Tunai' },
+  { value: 'qris', label: 'QRIS' },
+  { value: 'transfer', label: 'Transfer' },
+];
 
 interface SuccessState {
   change: number;
@@ -25,6 +32,8 @@ export default function PaymentModal({
   onClose: () => void;
 }) {
   const cart = useCart();
+  const enabledPaymentMethods = useAppSettings(state => state.enabledPaymentMethods);
+  const confirmBeforeSale = useAppSettings(state => state.confirmBeforeSale);
   const total = cart.total();
 
   const [method, setMethod] = useState<Method>('cash');
@@ -35,13 +44,13 @@ export default function PaymentModal({
 
   useEffect(() => {
     if (open) {
-      setMethod('cash');
+      setMethod(enabledPaymentMethods[0] || 'cash');
       setPaidStr('');
       setSuccess(null);
       setError('');
       setBusy(false);
     }
-  }, [open]);
+  }, [open, enabledPaymentMethods]);
 
   if (!open) return null;
 
@@ -63,6 +72,10 @@ export default function PaymentModal({
 
   const handlePay = async () => {
     if (!canPay) return;
+    if (
+      confirmBeforeSale &&
+      !window.confirm(`Selesaikan transaksi sebesar ${fmtRp(total)}?`)
+    ) return;
 
     setBusy(true);
     setError('');
@@ -291,7 +304,7 @@ export default function PaymentModal({
               </div>
 
               <div className="payment-methods">
-                {(['cash', 'qris', 'transfer'] as Method[]).map(m => (
+                {paymentOptions.filter(option => enabledPaymentMethods.includes(option.value)).map(({ value: m, label }) => (
                   <button
                     key={m}
                     onClick={() => setMethod(m)}
@@ -300,11 +313,7 @@ export default function PaymentModal({
                     }`}
                     disabled={busy}
                   >
-                    {m === 'cash'
-                      ? 'Tunai'
-                      : m === 'qris'
-                        ? 'QRIS'
-                        : 'Transfer'}
+                    {label}
                   </button>
                 ))}
               </div>

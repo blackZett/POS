@@ -47,3 +47,4 @@ export interface Transaction {
 
 export interface Category { id: string; name: string; }
 export interface User { id: string; name: string; role: 'owner' | 'cashier'; }
+export interface AppMeta { key: string; value: unknown; }

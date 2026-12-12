@@ -8,13 +8,19 @@ export async function seedIfEmpty() {
     db.products,
     db.categories,
     db.users,
+    db.appMeta,
     async () => {
-      const [productCount, categoryCount] = await Promise.all([
+      const [productCount, categoryCount, seedMarker] = await Promise.all([
         db.products.count(),
-        db.categories.count()
+        db.categories.count(),
+        db.appMeta.get('seedComplete')
       ]);
 
-      if (productCount > 0 || categoryCount > 0) return;
+      if (seedMarker) return;
+      if (productCount > 0 || categoryCount > 0) {
+        await db.appMeta.put({ key: 'seedComplete', value: true });
+        return;
+      }
 
       const now = Date.now();
       const cats: Category[] = ['Beras', 'Minyak', 'Gula', 'Telur', 'Tepung', 'Bumbu', 'Minuman', 'Lain-lain']
@@ -45,6 +51,7 @@ export async function seedIfEmpty() {
 
       await db.products.bulkAdd([tapioka, kopi]);
       await db.users.add({ id: uid(), name: 'Owner', role: 'owner' });
+      await db.appMeta.put({ key: 'seedComplete', value: true });
     }
   );
 }

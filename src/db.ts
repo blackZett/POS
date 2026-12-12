@@ -1,11 +1,12 @@
 import Dexie, { Table } from 'dexie';
-import { Product, Transaction, Category, User } from './types';
+import { Product, Transaction, Category, User, AppMeta } from './types';
 
 class PosDB extends Dexie {
   products!: Table<Product, string>;
   transactions!: Table<Transaction, string>;
   categories!: Table<Category, string>;
   users!: Table<User, string>;
+  appMeta!: Table<AppMeta, string>;
 
   constructor() {
     super('pos_db');
@@ -21,6 +22,13 @@ class PosDB extends Dexie {
       transactions: 'id, invoiceNo, createdAt, synced',
       categories: 'id, name',
       users: 'id',
+    });
+    this.version(3).stores({
+      products: 'id, name, categoryId, updatedAt',
+      transactions: 'id, invoiceNo, createdAt, synced',
+      categories: 'id, name',
+      users: 'id',
+      appMeta: 'key',
     });
   }
 }
