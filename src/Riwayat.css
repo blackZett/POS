@@ -1,0 +1,14 @@
+.history-list { padding: 0.75rem; }
+
+.history-item {
+  align-items: flex-start;
+  flex-direction: column;
+}
+
+.history-item-header {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.history-item-detail { margin-top: 0.25rem; }

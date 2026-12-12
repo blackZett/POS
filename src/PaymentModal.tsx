@@ -6,6 +6,8 @@ import { fmtRp } from './format';
 import { X, CheckCircle2 } from 'lucide-react';
 import { Transaction } from './types';
 import NumpadInput from './NumpadInput';
+import './Modal.css';
+import './PaymentModal.css';
 
 type Method = 'cash' | 'qris' | 'transfer';
 

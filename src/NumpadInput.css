@@ -1,0 +1,4 @@
+.numpad-input {
+  font-variant-numeric: tabular-nums;
+  touch-action: manipulation;
+}

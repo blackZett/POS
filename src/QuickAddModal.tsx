@@ -4,6 +4,8 @@ import { Product, ProductVariant } from './types';
 import { fmtRp } from './format';
 import { X, Minus, Plus } from 'lucide-react';
 import NumpadInput from './NumpadInput';
+import './Modal.css';
+import './QuickAddModal.css';
 
 interface Props {
   product: Product | null;
@@ -90,12 +92,7 @@ export default function QuickAddModal({
             Maksimal: {maxQtyAvailable} {selectedVariant.name}
           </p>
 
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: '0.5rem',
-            marginTop: '1rem'
-          }}>
+          <div className="quick-add-variants">
             {product.variants.map(v => {
               const canSell =
                 Number.isFinite(v.ratio) &&
@@ -133,13 +130,7 @@ export default function QuickAddModal({
             })}
           </div>
 
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '1rem',
-            marginTop: '1.5rem'
-          }}>
+          <div className="quick-add-quantity">
             <button
               onClick={() => handleQtyChange(qty - 1)}
               className="qty-btn"
@@ -197,11 +188,7 @@ export default function QuickAddModal({
             </button>
           </div>
 
-          <div style={{
-            marginTop: '1.5rem',
-            borderTop: '1px dashed #e5e7eb',
-            paddingTop: '1rem'
-          }}>
+          <div className="quick-add-subtotal">
             <div style={{
               display: 'flex',
               justifyContent: 'space-between',

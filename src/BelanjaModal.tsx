@@ -5,6 +5,8 @@ import { fmtRp, roundUp500, hitungPersen } from './format';
 import { X } from 'lucide-react';
 import NumpadInput from './NumpadInput';
 import { RestockItem } from './restockCart';
+import './Modal.css';
+import './BelanjaModal.css';
 
 interface Props {
   open: boolean;

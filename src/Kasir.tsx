@@ -10,6 +10,7 @@ import ProductCard from './ProductCard';
 import CartSheet from './CartSheet';
 import PaymentModal from './PaymentModal';
 import QuickAddModal from './QuickAddModal';
+import './Kasir.css';
 
 export default function Kasir() {
   const products = useLiveQuery(

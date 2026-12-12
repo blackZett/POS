@@ -114,6 +114,7 @@ export default function Belanja() {
               }
 
               await db.products.update(item.productId, {
+                name: item.name.trim(),
                 stock:
                   existing.stock + item.qtyMasukBaseUnit,
                 costPerBaseUnit: item.costPerBaseUnit,

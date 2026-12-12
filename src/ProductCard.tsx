@@ -1,5 +1,6 @@
 import { Product } from './types';
 import { fmtRp } from './format';
+import './ProductCard.css';
 
 export default function ProductCard({
   product, onClick,
