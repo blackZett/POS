@@ -4,7 +4,7 @@ import { db } from './db';
 import { useCart } from './cart';
 import { fmtRp } from './format';
 import { X, CheckCircle2 } from 'lucide-react';
-import { Transaction } from './types';
+import { Transaction, TransactionItem } from './types';
 import { PaymentMethod, useAppSettings } from './appSettings';
 import NumpadInput from './NumpadInput';
 import './Modal.css';
@@ -82,7 +82,7 @@ export default function PaymentModal({
 
     const invoiceNo = `INV-${Date.now()}`;
 
-    const items = cart.items.map(i => ({
+    const items: TransactionItem[] = cart.items.map(i => ({
       productId: i.productId,
       variantId: i.variantId,
       name: i.name,
@@ -143,6 +143,17 @@ export default function PaymentModal({
               throw new Error(
                 'Produk tidak ditemukan. Silakan periksa keranjang.'
               );
+            }
+
+            if (
+              Number.isFinite(product.costPerBaseUnit) &&
+              product.costPerBaseUnit >= 0
+            ) {
+              for (const item of items) {
+                if (item.productId === productId) {
+                  item.costPerBaseUnitAtSale = product.costPerBaseUnit;
+                }
+              }
             }
 
             if (product.stock < qtyNeeded) {
