@@ -28,6 +28,7 @@ export interface TransactionItem {
   qty: number;       // Jumlah yang dibeli user (misal: 1)
   baseQty: number;   // Pengurangan stok dalam baseUnit (misal: 25 kg)
   unit: string;      // "Bal"
+  costPerBaseUnitAtSale?: number;
 }
 
 export interface Transaction {

@@ -1,8 +1,9 @@
 import { NavLink } from 'react-router-dom';
 import './BottomNav.css';
-import { ShoppingBag, Package, History, ShoppingBasket, Settings } from 'lucide-react';
+import { LayoutDashboard, ShoppingBag, Package, History, ShoppingBasket, Settings } from 'lucide-react';
 
 const items = [
+  { to: '/dashboard', icon: LayoutDashboard, label: 'Dasbor' },
   { to: '/', icon: ShoppingBag, label: 'Kasir' },
   { to: '/belanja', icon: ShoppingBasket, label: 'Belanja' }, // <--- Tambah ini
   { to: '/produk', icon: Package, label: 'Produk' },

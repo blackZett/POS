@@ -72,7 +72,11 @@ function isTransactionItem(value: unknown): value is TransactionItem {
     isNumber(value.price) &&
     isNumber(value.qty) &&
     isNumber(value.baseQty) &&
-    isString(value.unit);
+    isString(value.unit) &&
+    (
+      !('costPerBaseUnitAtSale' in value) ||
+      (isNumber(value.costPerBaseUnitAtSale) && value.costPerBaseUnitAtSale >= 0)
+    );
 }
 
 function isTransaction(value: unknown): value is Transaction {
