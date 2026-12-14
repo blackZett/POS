@@ -8,6 +8,7 @@ import Riwayat from './Riwayat';
 import Belanja from './Belanja'; // <--- Tambah ini
 import Pengaturan from './Pengaturan';
 import BottomNav from './BottomNav';
+import PwaStatus from './PwaStatus';
 
 export default function App() {
   const theme = useAppSettings(state => state.theme);
@@ -20,6 +21,7 @@ export default function App() {
 
   return (
     <div className="app-container">
+      <PwaStatus />
       <main className="main-content">
         <Routes>
           <Route path="/" element={<Kasir />} />

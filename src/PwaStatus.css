@@ -1,0 +1,85 @@
+.pwa-status {
+  flex: 0 0 auto;
+  padding: 0.4rem 0.75rem;
+  background: var(--app-surface);
+  color: var(--app-text-secondary);
+  font-size: 0.75rem;
+}
+
+.pwa-status-row {
+  display: flex;
+  min-height: 1.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pwa-connection,
+.pwa-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pwa-connection {
+  min-width: 0;
+}
+
+.pwa-connection span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pwa-connection.is-online {
+  color: #15803d;
+}
+
+.pwa-connection.is-offline {
+  color: #b45309;
+}
+
+.pwa-action {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.5rem;
+  background: var(--app-surface);
+  color: var(--app-text);
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.pwa-action:focus-visible {
+  outline: 2px solid #16a34a;
+  outline-offset: 2px;
+}
+
+.pwa-message,
+.pwa-update {
+  margin-top: 0.4rem;
+  padding: 0.6rem;
+  border-radius: 0.5rem;
+  background: var(--app-surface-subtle);
+  line-height: 1.45;
+}
+
+.pwa-update {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--app-text);
+}
+
+.pwa-update-action {
+  border-color: #16a34a;
+  color: #15803d;
+}
+
+@media (max-width: 380px) {
+  .pwa-update {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
