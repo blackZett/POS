@@ -10,6 +10,7 @@ import Pengaturan from './Pengaturan';
 import BottomNav from './BottomNav';
 import PwaStatus from './PwaStatus';
 import Dashboard from './Dashboard';
+import './theme.css';
 
 export default function App() {
   const theme = useAppSettings(state => state.theme);

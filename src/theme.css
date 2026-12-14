@@ -1,190 +1,162 @@
 :root {
   color-scheme: light;
-  --app-background: #f9fafb;
-  --app-surface: #fff;
-  --app-surface-subtle: #f3f4f6;
-  --app-surface-muted: #f9fafb;
-  --app-border: #e5e7eb;
-  --app-border-subtle: #f3f4f6;
-  --app-text: #1f2937;
-  --app-text-secondary: #4b5563;
-  --app-text-muted: #6b7280;
+  --app-background: #f5f7fb;
+  --app-surface: #ffffff;
+  --app-surface-subtle: #f1f5fb;
+  --app-surface-muted: #eaf0f8;
+  --app-surface-elevated: #ffffff;
+  --app-border: #e2e8f0;
+  --app-border-subtle: #edf1f7;
+  --app-text: #172033;
+  --app-text-secondary: #64748b;
+  --app-text-muted: #8491a5;
+  --app-accent: #2563eb;
+  --app-accent-strong: #1d4ed8;
+  --app-accent-soft: #eff6ff;
+  --app-accent-border: #bfdbfe;
+  --app-success: #16a34a;
+  --app-success-soft: #dcfce7;
+  --app-warning: #d97706;
+  --app-warning-soft: #fef3c7;
+  --app-danger: #dc2626;
+  --app-danger-soft: #fee2e2;
+  --app-info: #0891b2;
+  --app-shadow: 0 10px 30px rgba(15, 23, 42, .055);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
-
 :root[data-font-size="small"] { font-size: 14px; }
 :root[data-font-size="medium"] { font-size: 16px; }
 :root[data-font-size="large"] { font-size: 18px; }
-
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --app-background: #111827;
-  --app-surface: #1f2937;
-  --app-surface-subtle: #374151;
-  --app-surface-muted: #273449;
-  --app-border: #374151;
-  --app-border-subtle: #374151;
-  --app-text: #f9fafb;
-  --app-text-secondary: #d1d5db;
-  --app-text-muted: #9ca3af;
+  --app-background: #0b1020;
+  --app-surface: #111a2e;
+  --app-surface-subtle: #19243a;
+  --app-surface-muted: #202d45;
+  --app-surface-elevated: #19243a;
+  --app-border: #26334b;
+  --app-border-subtle: #202d43;
+  --app-text: #f1f5f9;
+  --app-text-secondary: #a7b4c8;
+  --app-text-muted: #8290a6;
+  --app-accent: #60a5fa;
+  --app-accent-strong: #3b82f6;
+  --app-accent-soft: rgba(59, 130, 246, .16);
+  --app-accent-border: rgba(96, 165, 250, .34);
+  --app-success: #4ade80;
+  --app-success-soft: rgba(34, 197, 94, .15);
+  --app-warning: #fbbf24;
+  --app-warning-soft: rgba(245, 158, 11, .15);
+  --app-danger: #f87171;
+  --app-danger-soft: rgba(239, 68, 68, .15);
+  --app-info: #22d3ee;
+  --app-shadow: 0 12px 34px rgba(0, 0, 0, .18);
 }
-
 @media (prefers-color-scheme: dark) {
   :root[data-theme="system"] {
     color-scheme: dark;
-    --app-background: #111827;
-    --app-surface: #1f2937;
-    --app-surface-subtle: #374151;
-    --app-surface-muted: #273449;
-    --app-border: #374151;
-    --app-border-subtle: #374151;
-    --app-text: #f9fafb;
-    --app-text-secondary: #d1d5db;
-    --app-text-muted: #9ca3af;
+    --app-background: #0b1020;
+    --app-surface: #111a2e;
+    --app-surface-subtle: #19243a;
+    --app-surface-muted: #202d45;
+    --app-surface-elevated: #19243a;
+    --app-border: #26334b;
+    --app-border-subtle: #202d43;
+    --app-text: #f1f5f9;
+    --app-text-secondary: #a7b4c8;
+    --app-text-muted: #8290a6;
+    --app-accent: #60a5fa;
+    --app-accent-strong: #3b82f6;
+    --app-accent-soft: rgba(59, 130, 246, .16);
+    --app-accent-border: rgba(96, 165, 250, .34);
+    --app-success: #4ade80;
+    --app-success-soft: rgba(34, 197, 94, .15);
+    --app-warning: #fbbf24;
+    --app-warning-soft: rgba(245, 158, 11, .15);
+    --app-danger: #f87171;
+    --app-danger-soft: rgba(239, 68, 68, .15);
+    --app-info: #22d3ee;
+    --app-shadow: 0 12px 34px rgba(0, 0, 0, .18);
   }
 }
+html, body, #root { min-height: 100%; }
+body { background: var(--app-background); color: var(--app-text); }
+button, input, select, textarea { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid color-mix(in srgb, var(--app-accent) 45%, transparent); outline-offset: 2px; }
 
-body {
-  background: var(--app-background);
-  color: var(--app-text);
-}
-
-.modal-content,
-.bottom-nav,
-.search-container,
-.category-list,
-.cashier-grid-controls,
-.product-card,
-.list-item,
-.belanja-card,
-.suggestion-box,
-.suggestion-item,
-.restock-item,
-.restock-total-bar,
-.cart-item,
-.payment-total-box,
-.settings-feature-card,
-.settings-panel,
-.settings-section-link,
-.settings-layout-option,
-.settings-choice,
-.settings-action,
-.settings-logo-placeholder,
-.form-input,
-.form-select,
-.settings-field input,
-.settings-field textarea,
-.settings-field select {
+/* Shared surfaces and legacy component compatibility */
+.modal-content, .bottom-nav, .search-container, .category-list, .cashier-grid-controls,
+.product-card, .list-item, .belanja-card, .suggestion-box, .suggestion-item,
+.restock-item, .restock-total-bar, .cart-item, .payment-total-box,
+.settings-feature-card, .settings-panel, .settings-section-link, .settings-layout-option,
+.settings-choice, .settings-action, .settings-logo-placeholder, .form-input, .form-select,
+.settings-field input, .settings-field textarea, .settings-field select {
   background-color: var(--app-surface);
   color: var(--app-text);
 }
+.search-container, .category-list, .cashier-grid-controls, .bottom-nav, .modal-header,
+.modal-footer, .settings-section-link, .settings-panel, .settings-feature-card,
+.settings-action, .form-input, .form-select, .settings-field input,
+.settings-field textarea, .settings-field select { border-color: var(--app-border); }
+.search-input, .category-chip, .qty-btn, .quick-btn, .icon-btn,
+.settings-option-icon, .settings-logo-placeholder { background-color: var(--app-surface-subtle); color: var(--app-text-secondary); }
+.cart-item, .restock-item { border-color: var(--app-border); }
+.settings-section-copy small, .settings-section-chevron, .settings-note, .settings-footer-icon,
+.settings-field, .settings-toggle-row > span, .settings-about dt, .product-stock,
+.cart-item-price, .text-gray-500, .text-gray-600, .suggestion-price { color: var(--app-text-muted); }
+.product-name, .settings-about dd, .settings-feature-heading h2, .settings-section-copy strong,
+.settings-action, .settings-toggle-row, .form-label { color: var(--app-text); }
+.category-chip:not(.active), .settings-choice:not(.selected), .method-btn:not(.active) { background-color: var(--app-surface-subtle); color: var(--app-text-secondary); }
+.category-chip.active, .settings-choice.selected, .cashier-grid-option.active, .settings-layout-option.selected {
+  background: var(--app-accent-soft); border-color: var(--app-accent-border); color: var(--app-accent);
+}
+.settings-toggle-row, .settings-action { border-color: var(--app-border-subtle); }
+.settings-feature-heading p, .settings-panel > p, .settings-toggle-row small { color: var(--app-text-secondary); }
+.settings-section-link:active, .settings-layout-option:active { background-color: var(--app-surface-muted); }
+.empty-state { color: var(--app-text-muted); }
+.settings-danger-panel { border-color: color-mix(in srgb, var(--app-danger) 50%, var(--app-border)); }
+.settings-danger-panel h2, .settings-error { color: var(--app-danger); }
+.settings-error { background: var(--app-danger-soft); }
+.settings-success { background: var(--app-success-soft); color: var(--app-success); }
 
-.search-container,
-.category-list,
-.cashier-grid-controls,
-.bottom-nav,
-.modal-header,
-.modal-footer,
-.settings-section-link,
-.settings-panel,
-.settings-feature-card,
-.settings-action,
-.form-input,
-.form-select,
-.settings-field input,
-.settings-field textarea,
-.settings-field select {
+/* Replace old hard-coded green accents with the selected blue identity. */
+.header, .btn-primary, .startup-error button, .floating-btn { background: var(--app-accent); color: #fff; }
+.btn-primary:active, .floating-btn:active { background: var(--app-accent-strong); }
+.form-input:focus, .form-select:focus, .search-input:focus { border-color: var(--app-accent); box-shadow: 0 0 0 3px var(--app-accent-soft); }
+.cart-icon-wrapper:active { background: var(--app-accent-strong); }
+.text-green-600, .text-green-700 { color: var(--app-accent); }
+:root[data-theme="dark"] .btn-danger { background: var(--app-danger-soft); border-color: color-mix(in srgb, var(--app-danger) 35%, transparent); }
+
+/* Final component-level polish; loaded after page stylesheets. */
+.settings-section-link, .settings-panel, .settings-feature-card, .settings-action,
+.settings-layout-option, .settings-choice, .settings-section-icon,
+.settings-option-icon, .settings-logo-placeholder, .modal-content,
+.product-card, .belanja-card, .suggestion-box, .restock-item,
+.cart-item, .payment-total-box, .settings-feature-card {
   border-color: var(--app-border);
-}
-
-.search-input,
-.category-chip,
-.qty-btn,
-.quick-btn,
-.icon-btn,
-.settings-option-icon,
-.settings-logo-placeholder {
-  background-color: var(--app-surface-subtle);
-  color: var(--app-text-secondary);
-}
-
-.cart-item,
-.restock-item {
-  border-color: var(--app-border);
-}
-
-.settings-section-copy small,
-.settings-section-chevron,
-.settings-note,
-.settings-footer-icon,
-.settings-field,
-.settings-toggle-row > span,
-.settings-about dt,
-.product-stock,
-.cart-item-price,
-.text-gray-500,
-.text-gray-600,
-.suggestion-price {
-  color: var(--app-text-muted);
-}
-
-.product-name,
-.settings-about dd,
-.settings-feature-heading h2,
-.settings-section-copy strong,
-.settings-action,
-.settings-toggle-row,
-.form-label {
+  background-color: var(--app-surface);
   color: var(--app-text);
 }
-
-.category-chip:not(.active),
-.settings-choice:not(.selected),
-.method-btn:not(.active) {
-  background-color: var(--app-surface-subtle);
-  color: var(--app-text-secondary);
+.settings-section-icon, .settings-option-icon, .settings-logo-placeholder {
+  background: var(--app-accent-soft);
+  color: var(--app-accent);
 }
-
-.settings-choice.selected,
-.cashier-grid-option.active {
-  background-color: #14532d;
-  border-color: #16a34a;
-  color: #dcfce7;
+.settings-choice.selected, .cashier-grid-option.active, .category-chip.active,
+.method-btn.active, .settings-layout-option.selected {
+  border-color: var(--app-accent-border);
+  background: var(--app-accent-soft);
+  color: var(--app-accent);
 }
-
-.settings-toggle-row,
-.settings-action {
-  border-color: var(--app-border-subtle);
-}
-
-.settings-feature-heading p,
-.settings-panel > p,
-.settings-toggle-row small {
-  color: var(--app-text-secondary);
-}
-
-.settings-layout-option.selected {
-  background: #14532d;
-}
-
-.settings-section-link:active,
-.settings-layout-option:active {
-  background-color: var(--app-surface-muted);
-}
-
-.empty-state { color: var(--app-text-muted); }
-
-.settings-danger-panel { border-color: #7f1d1d; }
-
-:root[data-theme="dark"] .settings-danger-panel h2,
-:root[data-theme="dark"] .settings-error {
-  color: #fca5a5;
-}
-
-:root[data-theme="dark"] .settings-error {
-  background: #451a1a;
-}
-
-:root[data-theme="dark"] .settings-success {
-  background: #14532d;
-  color: #bbf7d0;
-}
+.settings-back-button { color: var(--app-text-secondary); }
+.settings-section-link:active, .suggestion-item:active, .qty-btn:active,
+.quick-btn:active, .icon-btn:active { background: var(--app-surface-muted); }
+.product-stock, .cart-item-price, .restock-item-desc, .settings-section-copy small,
+.settings-section-chevron, .settings-note, .settings-field { color: var(--app-text-muted); }
+.pwa-status { border-bottom: 1px solid var(--app-border); background: var(--app-surface); }
+.pwa-connection.is-online { color: var(--app-success); }
+.pwa-connection.is-offline { color: var(--app-warning); }
+.pwa-action:focus-visible { outline-color: var(--app-accent); }
+.pwa-update-action { border-color: var(--app-accent); color: var(--app-accent); }
